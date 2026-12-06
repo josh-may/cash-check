@@ -27,6 +27,10 @@ npm run dev
 
 Open http://localhost:3000/sign-in. Remove the `SETUP_*` values after creating your account. Registration stays closed; the setup script creates a local admin account that bypasses legacy subscription checks. Manual entry and CSV imports can be used without bank credentials.
 
+### Upgrading a database patched by hand
+
+If you already added `Transaction.importBatchId` or `Account.sortOrder` by hand, back up your database before upgrading. Use the SQL in `prisma/migrations/20261206120000_restore_missing_columns/migration.sql` to add any column that is still missing. Once both columns match the migration, run `npx prisma migrate resolve --applied 20261206120000_restore_missing_columns`, then `npx prisma migrate deploy`.
+
 ## Configuration
 
 - Set `NEXTAUTH_SECRET`, `CRON_SECRET_KEY`, and instance URLs before deployment. Keep the database and environment files private. Use HTTPS and persist/back up the database.
